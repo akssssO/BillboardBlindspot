@@ -269,6 +269,8 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__=="__main__":
     init_db()
-    server=ThreadingHTTPServer(("127.0.0.1",8765),Handler)
-    print("BillboardBlindspot running at http://127.0.0.1:8765")
+    host="0.0.0.0"
+    port=int(os.environ.get("PORT","8765"))
+    server=ThreadingHTTPServer((host,port),Handler)
+    print(f"BillboardBlindspot running at http://{host}:{port}")
     server.serve_forever()
