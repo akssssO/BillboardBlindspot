@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1200" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="stone" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#171b1e"/><stop offset=".28" stop-color="#303437"/><stop offset=".52" stop-color="#202426"/><stop offset=".76" stop-color="#3b3e40"/><stop offset="1" stop-color="#1a1e20"/>
+    </linearGradient>
+    <linearGradient id="vein" x1="0" y1="0" x2="1" y2=".4">
+      <stop stop-color="#c9c4b8" stop-opacity="0"/><stop offset=".38" stop-color="#c9c4b8" stop-opacity=".16"/><stop offset=".5" stop-color="#f0ece2" stop-opacity=".58"/><stop offset=".62" stop-color="#a7a49e" stop-opacity=".18"/><stop offset="1" stop-color="#d8d4c9" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="warp" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency=".004 .018" numOctaves="3" seed="14" result="grain"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="48" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="texture">
+      <feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="2" seed="11"/>
+      <feColorMatrix values=".22 0 0 0 .15 .22 0 0 0 .15 .22 0 0 0 .15 0 0 0 .13 0"/>
+    </filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="9"/></filter>
+  </defs>
+  <rect width="1800" height="1200" fill="url(#stone)"/>
+  <g fill="none" filter="url(#warp)">
+    <path d="M-90 210 C180 80 280 370 510 250 S850 50 1060 235 1370 430 1560 245 1760 95 1900 200" stroke="#b3ada1" stroke-opacity=".12" stroke-width="36" filter="url(#soft)"/>
+    <path d="M-100 214 C180 84 280 374 510 254 S850 54 1060 239 1370 434 1560 249 1760 99 1900 204" stroke="url(#vein)" stroke-width="6"/>
+    <path d="M-100 228 C180 98 280 388 510 268 S850 68 1060 253 1370 448 1560 263 1760 113 1900 218" stroke="#ded9ce" stroke-opacity=".24" stroke-width="1.6"/>
+    <path d="M-80 760 C160 630 320 880 560 740 S900 610 1100 770 1400 920 1610 750 1780 640 1900 730" stroke="#b3ada1" stroke-opacity=".1" stroke-width="48" filter="url(#soft)"/>
+    <path d="M-80 766 C160 636 320 886 560 746 S900 616 1100 776 1400 926 1610 756 1780 646 1900 736" stroke="url(#vein)" stroke-width="7"/>
+    <path d="M-70 780 C170 650 330 900 570 760 S910 630 1110 790 1410 940 1620 770 1790 660 1910 750" stroke="#e2ded5" stroke-opacity=".2" stroke-width="1.5"/>
+    <path d="M260 -100 C350 110 220 270 360 450 S590 730 420 930 300 1090 360 1320" stroke="#c9c4b8" stroke-opacity=".12" stroke-width="3"/>
+    <path d="M1300 -100 C1190 120 1430 310 1280 500 S1110 770 1320 940 1490 1100 1400 1320" stroke="#d8d4c9" stroke-opacity=".13" stroke-width="4"/>
+    <path d="M-40 480 C220 430 340 540 560 480 S900 390 1120 470 1500 590 1830 450" stroke="#fff" stroke-opacity=".07" stroke-width="2"/>
+  </g>
+  <rect width="100%" height="100%" filter="url(#texture)" opacity=".56"/>
+</svg>
